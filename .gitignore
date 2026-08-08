@@ -1,0 +1,40 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+# Deployment env files for platform copy/import. Keep them local.
+frontend/.env.vercel
+backend/.env.railway
+
+# Frontend / contracts
+node_modules/
+.next/
+out/
+dist/
+coverage/
+artifacts/
+cache/
+typechain-types/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+*.db
+#backend/*.sql
+backend/exports/
+logs/
+.dbg/
+
+# Editors
+.idea/
+.vscode/
+
+# Local reference materials
+xhibiter-ts/
+resources/

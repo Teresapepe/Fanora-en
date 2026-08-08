@@ -1,0 +1,86 @@
+[
+  {
+    "file": "01-cover.html",
+    "label": "Cover"
+  },
+  {
+    "file": "02-intro.html",
+    "label": "Project Introduction"
+  },
+  {
+    "file": "03-problem.html",
+    "label": "Problem"
+  },
+  {
+    "file": "04-loop.html",
+    "label": "Product Loop"
+  },
+  {
+    "file": "05-identity.html",
+    "label": "Identity & Growth"
+  },
+  {
+    "file": "06-agent.html",
+    "label": "AI Co-Creation"
+  },
+  {
+    "file": "07-langgraph.html",
+    "label": "Agent Workflow"
+  },
+  {
+    "file": "08-forge.html",
+    "label": "Memory Forge"
+  },
+  {
+    "file": "09-recovery.html",
+    "label": "Recoverable Failure"
+  },
+  {
+    "file": "10-publish.html",
+    "label": "Publishing Pipeline"
+  },
+  {
+    "file": "11-demo.html",
+    "label": "Three-Minute Demo"
+  },
+  {
+    "file": "12-boundary.html",
+    "label": "AI and Deterministic Boundaries"
+  },
+  {
+    "file": "13-architecture.html",
+    "label": "System Architecture"
+  },
+  {
+    "file": "14-onchain.html",
+    "label": "Onchain vs. In-App Division of Labor"
+  },
+  {
+    "file": "15-delivered.html",
+    "label": "Delivered"
+  },
+  {
+    "file": "16-close.html",
+    "label": "Closing"
+  },
+  {
+    "file": "17-thanks.html",
+    "label": "Thanks"
+  },
+  {
+    "file": "18-appendix-forge.html",
+    "label": "Appendix A · Forge Rules"
+  },
+  {
+    "file": "19-appendix-agent.html",
+    "label": "Appendix B · LangGraph"
+  },
+  {
+    "file": "20-appendix-contracts.html",
+    "label": "Appendix C · Contracts & Deployment"
+  },
+  {
+    "file": "21-appendix-safety.html",
+    "label": "Appendix D · Safety & Recovery"
+  }
+]

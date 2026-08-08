@@ -1,0 +1,60 @@
+"use client";
+
+import Image from "next/image";
+import { useId, type ChangeEvent } from "react";
+
+import { uploadImage } from "@/lib/api/client";
+
+type ImageAttachmentPickerProps = {
+  value: string[];
+  onChange: (value: string[]) => void;
+  onError?: (message: string) => void;
+  maxImages?: number;
+  compact?: boolean;
+  dense?: boolean;
+};
+
+const acceptedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+export default function ImageAttachmentPicker({ value, onChange, onError, maxImages = 6, compact = false, dense = false }: ImageAttachmentPickerProps) {
+  const inputId = useId();
+
+  const selectImages = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    event.target.value = "";
+    if (!files.length) return;
+    if (value.length + files.length > maxImages) {
+      onError?.(`You can upload up to ${maxImages} images.`);
+      return;
+    }
+    if (files.some((file) => !acceptedTypes.includes(file.type) || file.size > 1024 * 1024)) {
+      onError?.("Each image must be JPEG, PNG, WebP, or GIF and no larger than 1 MB. ");
+      return;
+    }
+    try {
+      const imageUrls = await Promise.all(files.map((file) => uploadImage(file)));
+      onChange([...value, ...imageUrls]);
+    } catch {
+      onError?.("Image upload failed. Please choose again. ");
+    }
+  };
+
+  return (
+    <div className={dense ? "mt-1.5" : compact ? "mt-3" : "mt-4"}>
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={inputId} className="cursor-pointer text-xs font-semibold text-accent-lighter transition-colors hover:text-white">Images</label>
+        <span className="text-[11px] text-white/30">{value.length}/{maxImages} · Max 1 MB each</span>
+      </div>
+      <input id={inputId} type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple onChange={selectImages} className="sr-only" />
+      <div className={`${dense ? "mt-1 gap-1.5" : "mt-2 gap-2"} flex flex-wrap`}>
+        {value.map((imageUrl, index) => (
+          <div key={imageUrl} className={`group relative overflow-hidden rounded-lg border border-white/10 bg-white/5 ${dense ? "h-11 w-11" : "h-16 w-16"}`}>
+            <Image src={imageUrl} alt={`Image to publish ${index + 1}`} fill sizes="64px" className="object-cover" />
+            <button type="button" aria-label={`Remove image ${index + 1}`} onClick={() => onChange(value.filter((_, itemIndex) => itemIndex !== index))} className="absolute inset-0 bg-black/55 text-lg text-white opacity-0 transition-opacity group-hover:opacity-100">×</button>
+          </div>
+        ))}
+        {value.length < maxImages && <label htmlFor={inputId} className={`flex cursor-pointer items-center justify-center rounded-lg border border-dashed border-white/20 bg-white/[.035] text-white/45 transition-colors hover:border-accent/50 hover:text-accent-lighter ${dense ? "h-11 w-11 text-base" : "h-16 w-16 text-xl"}`}>+</label>}
+      </div>
+    </div>
+  );
+}
