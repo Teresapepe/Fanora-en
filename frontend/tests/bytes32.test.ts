@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { encodeFunctionData } from "viem";
-import membershipGatewayArtifact from "../../shared/contracts/FanoraMembershipGateway.json";
+import membershipGatewayArtifact from "../shared/contracts/FanoraMembershipGateway.json";
 import { normalizeBytes32 } from "../lib/web3/bytes";
 
 const rawPaymentId = "b1002f89a11fa86abe0caec3c774f31f7ffd0712bbd9942c48cc25364f28ad77";

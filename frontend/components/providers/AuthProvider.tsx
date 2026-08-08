@@ -22,7 +22,7 @@ import { api, SESSION_TOKEN_KEY } from "@/lib/api/client";
 import type { AuthSession, FanoraUser } from "@/lib/api/types";
 import { normalizeBytes32 } from "@/lib/web3/bytes";
 import { wagmiConfig } from "@/lib/web3/config";
-import membershipGatewayArtifact from "../../../shared/contracts/FanoraMembershipGateway.json";
+import membershipGatewayArtifact from "../../shared/contracts/FanoraMembershipGateway.json";
 
 type AuthStatus =
   | "initializing"

@@ -18,7 +18,7 @@ import UserAvatar from "@/components/profile/UserAvatar";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { api } from "@/lib/api/client";
 import type { CollectibleAvatarResponse, CollectibleNft, MembershipCardAction, MembershipIdentityNft, MembershipLevel, MyCollection } from "@/lib/api/types";
-import membershipIdentityArtifact from "../../../shared/contracts/FanoraMembershipIdentity.json";
+import membershipIdentityArtifact from "../../shared/contracts/FanoraMembershipIdentity.json";
 import CollectionProfilePanel from "./CollectionProfilePanel";
 import styles from "./CollectionDashboard.module.css";
 import { startRealisticConfetti } from "@/lib/ui/confetti";
